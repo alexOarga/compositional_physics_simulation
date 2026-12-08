@@ -1,0 +1,60 @@
+seed: 22
+device: cuda:0
+output_folder: ./comp_physics/pk
+pk_path: comp_physics/pk/bouncing__diffusion_ebm-edge_sum_clean.pk
+batch_size: 2048
+batch_particles: 2048
+num_workers: 16
+epochs: 20010
+num_steps: 100
+diffusion: true
+contrastive: false
+contrastive_loss_scale: 0.5
+
+model:
+  type: 'CPM' # 'NPE', 'GNS', 'CPM', 'GNS-EBM'
+  n_layers: 6
+  emb_dim: 128
+  h_dim: 128
+  widen: 2
+  distance_threshold: 0.4
+  aggr: 'sum'
+
+optimizer:
+  lr: 1e-4
+  scheduler: None
+  lr_min: 1e-5
+  warmup_t: 1000
+  warmup_lr_init: 1e-5
+
+simulation:
+  min_velocity: -10.0
+  max_velocity: 60.0
+  width: 800
+  height: 600
+  ball_radius: 40.0
+  # Fixed int, range string "8-12", or list [8, 12] — sampled per rollout when a range
+  num_balls: "8-12"
+
+sampling: 'gd'
+gd_num_particles: 1
+gd_steps: 5
+
+plot:
+  enabled: false
+  # Root folder for saved figures. Subdirs: {model.type}_{sampling}/eval_XXXX_nN/{gt,pred}/
+  output_folder: comp_physics/out/bb_eval
+  format: png
+  dpi: 150
+  figsize: [6, 6]
+  cmap: viridis
+  dot_size: 18
+  frame_stride: 1
+  progress: true
+  save_gt: true
+  save_pred: true
+
+num_eval: 30
+num_timesteps: 60
+# used by eval_bouncing_ball_batched.py (fixed num_balls within each batch)
+eval_batch_size: 128

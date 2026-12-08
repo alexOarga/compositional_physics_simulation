@@ -1,0 +1,75 @@
+seed: 42
+device: cuda:0
+output_folder: ./comp_physics/pk
+pk_path: null  # set to a trained checkpoint, e.g. comp_physics/pk/bouncing_sph__diffusion_CPM-pressure_sum.pk
+batch_size: 2048
+batch_particles: 2048
+num_workers: 16
+epochs: 20010
+num_steps: 30
+diffusion: true
+contrastive: false
+contrastive_loss_scale: 0.5
+
+model:
+  type: 'CPM-pressure' # 'NPE', 'GNS', 'CPM-pressure', 'CPM-high-order'
+  n_layers: 4
+  emb_dim: 128
+  h_dim: 128
+  widen: 1
+  distance_threshold: 0.4
+  aggr: 'sum'
+
+optimizer:
+  lr: 1e-4
+  scheduler: None
+  lr_min: 1e-5
+  warmup_t: 1000
+  warmup_lr_init: 1e-5
+
+simulation:
+  min_velocity: -10.0
+  max_velocity: 60.0
+  width: 800
+  height: 600
+  ball_radius: 40.0
+  # Fixed int, range string "8-12", or list [8, 12] — sampled per rollout when a range
+  num_balls: "12-14"
+  # SPH density / pressure forces
+  h: null  # defaults to 2 * ball_radius
+  mass: null
+  rho0: 1.0
+  k_pressure: 5.0
+  gamma: 4.0
+  viscosity: 0.3
+  gravity: 0.0
+  elastic_collisions: true
+  density_scale: 1.0
+  pressure_scale: 1.0
+
+sampling: 'gd'
+gd_num_particles: 1
+gd_steps: 5
+
+plot:
+  enabled: false
+  # Root folder for saved figures. Subdirs: {model.type}_{sampling}/eval_XXXX_nN/{gt,pred}/
+  output_folder: comp_physics/out/bb_sph_eval
+  # Frame file format: png | pdf | jpg | ...
+  format: png
+  dpi: 150
+  figsize: [6, 6]
+  cmap: viridis
+  dot_size: 18
+  # Save every N-th frame (1 = all frames). Useful for batched eval volume.
+  frame_stride: 1
+  # Print save progress while writing frames
+  progress: true
+  # Save ground-truth and/or predicted trajectories
+  save_gt: true
+  save_pred: true
+
+num_eval: 30
+num_timesteps: 60
+# used by eval_bouncing_ball_sph_batched.py (fixed num_balls within each batch)
+eval_batch_size: 128
