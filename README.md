@@ -2,13 +2,12 @@
 
 <table style="width: 100%;" border="0" style="border: 0px">
     <tr>
-        <td style="vertical-align: middle; padding-right: 20px; width: 50%" width="50%" border="0">
-            <div align="center">
+        <td style="vertical-align: top; padding-right: 20px; width: 50%" width="50%" border="0">
+            <div align="left">
                 <img src="assets/cpm.gif" width="100%">
             </div>
         </td>
         <td style="vertical-align: top; width: 50%" width="50%" border="0">
-            <h3><a href="https://alexoarga.github.io/compositional_physics_simulation/">Generalizable Physics Simulation through Compositional Energy Minimization</a></h3>
             <p>
                 <a href="https://alexoarga.github.io/">Alexandru Oarga</a>*, and
                 <a href="https://yilundu.github.io/">Yilun Du</a>*,
@@ -21,6 +20,7 @@
         </td>
     </tr>
 </table>
+
 
 ## 1. Requirements
 
@@ -144,7 +144,17 @@ And optional eval of finetuned model:
 ./scripts/eval_particles_comp_gn_ebm.sh
 ```
 
-## 5. BibTeX
+## 5. Acknowledgements
+
+This repository builds on prior open-source work from:
+
+- [DPI-Net](https://github.com/YunzhuLi/DPI-Net)
+- [VGPL-Dynamics-Prior](https://github.com/YunzhuLi/VGPL-Dynamics-Prior)
+- [SGNN](https://github.com/hanjq17/SGNN)
+
+We also use the simulation setup described in [SoftGym](https://github.com/Xingyu-Lin/softgym).
+
+## 6. BibTeX
 
 ```bibtex
 @inproceedings{oarga2026generalizable,
